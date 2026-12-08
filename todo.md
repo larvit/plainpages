@@ -12,10 +12,10 @@
 
 | ID | Release | Blocked by | Exempt | Item | L | E | I | R | S | Moves | Score |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 67 | 0.6.0 |  |  | **Group `src/auth`'s modules into one subfolder per concern, with `bootstrap.ts` staying at `src/auth/bootstrap.ts`.** | 3 | 1 | 2 | 4 | 6 | code health by 4 | 4.0 |
-| 14 | 0.6.0 |  |  | **Drop a double-clicked duplicate submit, with no client-side JavaScript.** | 4 | 2 | 3 | 7 | 7 | 2 by 7, 1 by 4 | 1.4 |
-| 19 | 0.7.0 |  | question | **Run the documented Docker commands on macOS and fix whatever misbehaves.** | 2 | 2 | 1 | 3 | 3 | 1 by 3 | 3.3 |
-| 73 | 0.7.0 |  | owner | **Reach the comprehension floor: make the request pipeline in `src/http/app.ts` and the locale and EJS-locals plumbing readable one unit at a time, so every dimension mean reaches 7.0.** | 3 | 1 | 2 | 4 | 7 | code health by 7 | 3.7 |
+| 01a256c9-9eae-71e7-a7e8-470030b8053e | 0.6.0 |  |  | **Group `src/auth`'s modules into one subfolder per concern, with `bootstrap.ts` staying at `src/auth/bootstrap.ts`.** | 3 | 1 | 2 | 4 | 6 | code health by 4 | 4.0 |
+| 01a256c9-9eae-71e7-a7e8-4701851cf86c | 0.6.0 |  |  | **Drop a double-clicked duplicate submit, with no client-side JavaScript.** | 4 | 2 | 3 | 7 | 7 | 2 by 7, 1 by 4 | 1.4 |
+| 01a256c9-9eae-71e7-a7e8-4702dbe2b356 | 0.7.0 |  | question | **Run the documented Docker commands on macOS and fix whatever misbehaves.** | 2 | 2 | 1 | 3 | 3 | 1 by 3 | 3.3 |
+| 01a256c9-9eae-71e7-a7e8-47038caab19e | 0.7.0 |  | owner | **Reach the comprehension floor: make the request pipeline in `src/http/app.ts` and the locale and EJS-locals plumbing readable one unit at a time, so every dimension mean reaches 7.0.** | 3 | 1 | 2 | 4 | 7 | code health by 7 | 3.7 |
 
 ## Renamed
 
@@ -24,7 +24,7 @@
 
 ## Details
 
-### 67. Group `src/auth`'s modules into one subfolder per concern, with `bootstrap.ts` staying at `src/auth/bootstrap.ts`.
+### 01a256c9-9eae-71e7-a7e8-470030b8053e. Group `src/auth`'s modules into one subfolder per concern, with `bootstrap.ts` staying at `src/auth/bootstrap.ts`.
 
 `src/auth` holds 19 modules over several concerns: the per-request session path (`jwt*`, `jwks`,
 `denylist`, `csrf`, `gate`, `guards`), the Ory clients (`kratos-*`, `keto-client`, `hydra-admin`,
@@ -99,7 +99,7 @@ Touches:
 - `package.json`: lines 14-14 (small)
 - `compose.yml`: lines 130-130 (small), lines 161-161 (small)
 
-### 14. Drop a double-clicked duplicate submit, with no client-side JavaScript.
+### 01a256c9-9eae-71e7-a7e8-4701851cf86c. Drop a double-clicked duplicate submit, with no client-side JavaScript.
 
 A second identical POST is expected from a non-technical user, and today creates two
 users, mints two recovery codes, or registers two OAuth2 clients. It must not break a legitimately
@@ -117,14 +117,14 @@ Touches:
 - `public/css/styles.css`: lines 323-340 (small)
 - `README.md`: `### Routes & handlers`
 
-### 19. Run the documented Docker commands on macOS and fix whatever misbehaves.
+### 01a256c9-9eae-71e7-a7e8-4702dbe2b356. Run the documented Docker commands on macOS and fix whatever misbehaves.
 
 Needs a Mac. Two suspects, both from `--user "$(id -u):$(id -g)"`: a macOS `id -g` is `20`, which is
 `dialout` inside the noble image, and Docker Desktop remaps bind-mount ownership in its VM.
 
-### 73. Reach the comprehension floor: make the request pipeline in `src/http/app.ts` and the locale and EJS-locals plumbing readable one unit at a time, so every dimension mean reaches 7.0.
+### 01a256c9-9eae-71e7-a7e8-47038caab19e. Reach the comprehension floor: make the request pipeline in `src/http/app.ts` and the locale and EJS-locals plumbing readable one unit at a time, so every dimension mean reaches 7.0.
 
-The scoring run on branch filing-tabs at f3c41e4 gave means Navigation 7.38, Locality 6.50, Shape 7.00, Self-sufficiency 6.38, Overall 6.88. Self-sufficiency is the lowest, then Locality. Item 67 covers the `src/auth` folder, so this item leaves it out.
+The scoring run on branch filing-tabs at f3c41e4 gave means Navigation 7.38, Locality 6.50, Shape 7.00, Self-sufficiency 6.38, Overall 6.88. Self-sufficiency is the lowest, then Locality. Item 01a256c9-9eae-71e7-a7e8-470030b8053e covers the `src/auth` folder, so this item leaves it out.
 
 Places the seats named, to make easier to read:
 - `src/auth/routes.ts:58` `flowFailure`: Kratos statuses and branch order whose reasons sit outside the file; three seats named it.
