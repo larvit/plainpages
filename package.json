@@ -25,7 +25,7 @@
     "@mdn/browser-compat-data": "8.1.13",
     "@types/ejs": "3.1.5",
     "@types/node": "26.6.12",
-    "acorn": "8.19.0",
+    "acorn": "8.19.2",
     "typescript": "7.0.2"
   }
 }
